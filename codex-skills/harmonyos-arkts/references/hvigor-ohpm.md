@@ -18,7 +18,7 @@ Use this reference when changing build scripts, package dependencies, native bui
 
 ## Build Validation
 
-Use the repo's existing command when available. Common commands include codelinter, ohpm install, and Hvigor assemble tasks. If a command requires the DevEco SDK path, keep it explicit and do not assume it is installed globally. See `command-line-tools.md` for command forms.
+Use the repo's existing command when available. Common commands include codelinter, ohpm install, and Hvigor assemble tasks. If a command requires the DevEco SDK path, keep it explicit and do not assume it is installed globally. See `command-line-tools.md` for command forms. In this workspace, use the verified YourPipe local toolchain section there for the `npp\command-line-tools` paths, DevEco JBR `JAVA_HOME`, and `entry@default` HAP build command.
 
 ## Native Builds
 

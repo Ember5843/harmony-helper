@@ -35,6 +35,63 @@ export PATH=${COMMAND_LINE_TOOLS}/command-line-tools/bin:$PATH
 
 Do not hard-code a global SDK path unless the repo already does. If a command needs DevEco SDK or command-line-tools paths, keep the path explicit in the command or environment variable.
 
+## YourPipe Local Toolchain
+
+For this workspace on Windows, prefer the checked local command-line tools under:
+
+```powershell
+C:\Users\dyzxp\Desktop\npp\command-line-tools
+```
+
+Known tool versions from `version.txt`:
+
+- Command Line Tools: `6.1.1.268`
+- hvigor: `6.24.1`
+- ohpm: `6.1.2.268`
+- codelinter: `6.0.240`
+- HarmonyOS SDK: `6.1.1 Beta1`, API `24`
+
+Useful executable entry points:
+
+```powershell
+C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\hvigorw.bat
+C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\ohpm.bat
+C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\codelinter.bat
+C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\Emulator.bat
+C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\hstack.bat
+```
+
+The command-line tools package does not include `java.exe`. Use DevEco Studio's bundled JBR when packaging HAPs:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Huawei\DevEco Studio\jbr"
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+```
+
+If a previous Hvigor daemon was started without Java on `PATH`, stop it before rebuilding so the new environment is picked up:
+
+```powershell
+& "C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\hvigorw.bat" --stop-daemon
+```
+
+Verified YourPipe HAP build command:
+
+```powershell
+cd C:\Users\dyzxp\Desktop\npp\YourPipe\Application
+$env:JAVA_HOME = "C:\Program Files\Huawei\DevEco Studio\jbr"
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+& "C:\Users\dyzxp\Desktop\npp\command-line-tools\bin\hvigorw.bat" --mode module -p module=entry@default -p product=default -p requiredDeviceType=phone assembleHap --analyze=normal --parallel --incremental
+```
+
+Expected HAP outputs:
+
+```powershell
+entry\build\default\outputs\default\entry-default-signed.hap
+entry\build\default\outputs\default\entry-default-unsigned.hap
+```
+
+If `:entry:default@PackageHap` fails with `spawn java ENOENT`, Java is still not visible to the Hvigor process. Re-check `JAVA_HOME`, stop the daemon, then rerun the build.
+
 ## Code Linter
 
 Official command format:
