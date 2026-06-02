@@ -1,0 +1,4 @@
+interface:
+  display_name: "HarmonyOS ArkTS"
+  short_description: "Write HarmonyOS ArkTS code with official syntax constraints."
+  default_prompt: "Use HarmonyOS ArkTS constraints and references when editing HarmonyOS apps."
