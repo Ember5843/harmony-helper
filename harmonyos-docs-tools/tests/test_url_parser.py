@@ -1,6 +1,6 @@
 """Tests for url_parser module."""
 
-from harmonyos_docs_mcp.url_parser import parse_harmonyos_url, build_url, extract_links_from_html
+from harmonyos_docs_tools.url_parser import parse_harmonyos_url, build_url, extract_links_from_html
 
 
 def test_parse_guides_url():

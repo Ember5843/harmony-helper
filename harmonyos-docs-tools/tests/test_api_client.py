@@ -2,7 +2,7 @@
 
 import json
 
-from harmonyos_docs_mcp import api_client
+from harmonyos_docs_tools import api_client
 
 
 class _Response:
@@ -34,11 +34,18 @@ class _Response:
 
 
 def test_search_online_normalizes_results(monkeypatch):
-    monkeypatch.setattr(api_client, "urlopen", lambda req, timeout: _Response())
+    captured = {}
 
-    results = api_client.search_online("ArkTS", page_size=1)
+    def fake_urlopen(req, timeout):
+        captured["referer"] = req.headers["Referer"]
+        return _Response()
+
+    monkeypatch.setattr(api_client, "urlopen", fake_urlopen)
+
+    results = api_client.search_online("ArkTS 语法", page_size=1)
 
     assert len(results) == 1
+    assert "%E8%AF%AD%E6%B3%95" in captured["referer"]
     assert results[0]["title"] == "ArkTS简介"
     assert results[0]["slug"] == "arkts-overview"
     assert results[0]["category"] == "harmonyos-guides"

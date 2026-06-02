@@ -1,6 +1,6 @@
 """Tests for converter module."""
 
-from harmonyos_docs_mcp.converter import extract_assets, html_to_markdown, render_document
+from harmonyos_docs_tools.converter import extract_assets, html_to_markdown, render_document
 
 
 def test_html_to_markdown_headings():

@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+set -eu
+
+ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+SOURCE_DIR="$ROOT_DIR/codex-skills/harmonyos-arkts"
+TARGET_ROOT="${CODEX_HOME:-$HOME/.codex}/skills"
+TARGET_DIR="$TARGET_ROOT/harmonyos-arkts"
+DRY_RUN=0
+
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run)
+      DRY_RUN=1
+      ;;
+    *)
+      echo "Unknown argument: $arg" >&2
+      echo "Usage: scripts/install-skill [--dry-run]" >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [ "$DRY_RUN" -eq 1 ]; then
+  echo "Would install $SOURCE_DIR to $TARGET_DIR"
+  exit 0
+fi
+
+mkdir -p "$TARGET_ROOT"
+rm -rf "$TARGET_DIR"
+cp -R "$SOURCE_DIR" "$TARGET_DIR"
+echo "Installed harmonyos-arkts skill to $TARGET_DIR"

@@ -3,7 +3,7 @@
 import tempfile
 from pathlib import Path
 
-from harmonyos_docs_mcp.cache import DocCache
+from harmonyos_docs_tools.cache import DocCache
 
 
 def _make_cache(tmp_path: Path) -> DocCache:

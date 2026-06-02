@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 from .config import API_URL, DOC_BASE
@@ -102,7 +102,7 @@ def search_online(query: str, language: str = "cn", page: int = 1, page_size: in
     headers = {
         **_HEADERS,
         "Origin": "https://developer.huawei.com",
-        "Referer": f"https://developer.huawei.com/consumer/{language}/doc/search?keyword={query}",
+        "Referer": f"https://developer.huawei.com/consumer/{language}/doc/search?keyword={quote(query)}",
     }
     req = Request(_SEARCH_URL, data=payload_bytes, headers=headers, method="POST")
     try:
@@ -112,6 +112,8 @@ def search_online(query: str, language: str = "cn", page: int = 1, page_size: in
         raise ApiError(f"HTTP {exc.code} searching '{query}'") from exc
     except URLError as exc:
         raise ApiError(f"Network error searching '{query}': {exc.reason}") from exc
+    except UnicodeEncodeError as exc:
+        raise ApiError(f"Network error searching '{query}': {exc}") from exc
 
     if str(data.get("code")) not in {"0", "00000"} and str(data.get("rtnCode")) not in {"0", "00000"}:
         raise ApiError(
